@@ -12,17 +12,19 @@ The central proposition is:
 
 ## The problem
 
-Most enterprise financial systems preserve conclusions about business events more reliably than they preserve the events themselves. Posting processes and pre-built hierarchies are useful for producing known reports, but they can discard temporal sequence, instrument context, counterparty relationships, contractual terms, and attributes that were not part of the original reporting design.
+A posting process transforms a richer event record into a narrower balance representation. The transformation is intentional and useful — it pre-computes answers to anticipated questions at a known cost. But it is irreversible and selective: information present in the source event that was not encoded in the posting key is permanently discarded. This is the structural property of every posting architecture, not a defect in any particular system.
 
-That creates several recurring costs:
+Most enterprise financial systems compound this by widening the posting key whenever a new reporting question appears. Each additional key dimension grows the balance record count combinatorially and creates a new reconciliation obligation. Many institutions have arrived at balance structures that are simultaneously expensive to maintain and still incomplete for outlying queries.
+
+The result is several recurring costs:
 
 - new reporting questions require new extracts, balances, and reconciliations;
 - historical classification changes can require reposting or opaque restatement logic;
 - finance, risk, management, and operational systems develop separate views of the same economic activity;
 - organizations exchange statements and then reconcile independently maintained summaries;
-- AI systems receive aggregated representations without the event history and metadata needed to explain or predict the underlying activity.
+- AI systems receive aggregated representations without the event history and metadata needed to explain or predict the underlying activity — and the missing signal cannot be recovered by any model, regardless of its capability, because it was destroyed at posting time.
 
-The historical design choices were often rational responses to the cost of storage and computation. The open question for current systems is whether those choices should remain the permanent definition of the data.
+The historical design choices were often rational responses to the cost of storage and computation. The open question for current systems is whether those constraints still justify discarding event signal that is now comparatively cheap to retain.
 
 ## The proposed architecture
 
@@ -125,9 +127,22 @@ A machine-readable event and reference layer can support:
 - model training on event-native data rather than only posted balances;
 - reproducible answers tied to a data and rules release.
 
-The important distinction is between training on a static dump and operating against a live, versioned source. AI systems should be able to identify the exact event, reference-data version, accounting rule, and calculation used in an answer.
+Two kinds of claims about AI and event-native data must be kept distinct:
 
-Claims that event-native data improves model performance remain empirical claims. Sharealedger should publish experiments, baselines, acceptance criteria, and limitations rather than treating the architectural hypothesis as already proven in every domain.
+**Structural claims (not empirical):** A model cannot recover information that was destroyed at posting time. Net Income, for example, is not a fact about the world; it is a fact about how an organization classified and accumulated the world through its chart of accounts and posting rules. That classification lives in the posting layer. A model trained only on posted balances cannot derive Net Income from events alone, nor can it answer questions about vendor lifecycle, commodity sequence, or ordering seasonality if those dimensions were absent from the posting key. This is a logical consequence of the posting transformation, not a limitation of any particular model.
+
+**Performance claims (empirical):** Whether event-native training data improves model accuracy, generalization, or capability on specific tasks is an empirical question. Sharealedger should publish experiments, baselines, acceptance criteria, and limitations rather than treating performance improvement as already proven in every domain. A proposed test framework is to compare the same model trained on three substrates: posted data only, an instrument-ledger substrate, and a structured model built directly from event-native data without a pretrained language prior. The gap between substrates isolates the data effect from the model effect.
+
+When evaluating an AI system's contribution, four claims require different evidence and must not be conflated:
+
+1. **Information survives:** Can two event histories produce identical inputs at the posted level and different inputs at the event level? A single counterexample establishes a specific information gap. The existence of extra information alone implies no predictive gain.
+2. **The method uses it:** Did the system actually distinguish the cases, find the relationship, or resist misleading wording under matched conditions? A distinction a human sees after inspecting the records cannot be attributed to the AI.
+3. **It helps on a defined task:** How much better did it perform, on which population, against what alternative, and with what uncertainty? Report frozen comparisons including small, negative, and inconclusive effects.
+4. **It improves a decision:** Would the new evidence change a responsible person's assessment, action, or outcome? This requires decision context, expertise, and evidence beyond task performance alone.
+
+Each level is a stronger claim than the previous one. Establishing level 1 does not establish levels 2, 3, or 4. Work at level 4 must not be presented as evidence at level 1.
+
+The important distinction is between training on a static dump and operating against a live, versioned source. AI systems should be able to identify the exact event, reference-data version, accounting rule, and calculation used in an answer.
 
 ## Shared inter-enterprise state
 

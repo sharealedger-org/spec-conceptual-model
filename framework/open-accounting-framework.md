@@ -317,6 +317,16 @@ The next design work should decide, with examples and tests:
 
 GenevaERS, a database, a stream processor, a file layout, or an ERP application may be a physical realization of part of this framework. Physical concerns such as sorting, buffering, compilation, partitioning, and recovery should be evaluated against the conceptual invariants rather than used to redefine them.
 
+### The posting-key trade-off and why it motivates the Instrument Ledger
+
+Any balance architecture must choose a **posting key** — the set of dimensions encoded in each balance record. A narrow key produces few records with low maintenance cost, but reports requiring absent dimensions must fall back to rescanning the event history. A wide key pre-materializes many dimensions into the balance, but balance record count grows combinatorially and each additional dimension creates a new reconciliation obligation. Many enterprises have compounded this cost through decades of "add a new reporting dimension by widening the posting key" decisions, arriving at balance structures that are simultaneously expensive to maintain and still incomplete for outlying queries.
+
+The Instrument Ledger design addresses this trade-off by carrying reporting attributes in a normalized, effective-dated **Contract Attributes Record (CAR)** keyed by stable Instrument ID. Attributes are joined at query time rather than encoded into the posting key. The join is O(1) per balance record — a stable-key lookup — and covers all historical balance records back to inception without reposting. Every new attribute added to the CAR becomes a reporting dimension over all accumulated history at near-zero marginal cost. This decouples reporting completeness from posting key width and removes the key-explosion term from the cost curve.
+
+See [`event-ledger-and-posting-architecture.md`](event-ledger-and-posting-architecture.md) for the full exposition, including the TDS vs. Instrument Ledger design axis, single-pass universality, and the canonical vs. analytical persistence rule.
+
+### Physical access path
+
 The model may require physical groups for efficient execution. A Contract Group and Resource Group
 used by Common Key Buffering are execution arrangements, not additional economic entities. CKB's
 hierarchical sort requirement creates a real access-path choice when Contract and Resource groups
@@ -341,6 +351,25 @@ An implementation proposal should provide:
 - control totals and reconciliation tests;
 - performance assumptions; and
 - known information that is intentionally not preserved.
+
+### The instrument identity gap
+
+A recurring implementation pitfall deserves explicit naming: the **instrument identity gap**, where the economic activity existed and was recorded, but no stable Instrument ID was captured at the time of recording. The activity then collapses to a single placeholder identifier (such as a zero or null vendor ID), losing all instrument-level information permanently.
+
+Common causes include:
+- payroll, tax, and certain revenue transactions where the counterparty identity was not captured by the source system;
+- bulk-settlement entries that aggregate multiple instruments into a single clearing record;
+- legacy migrations that did not carry forward the original counterparty or instrument keys.
+
+The instrument identity gap is not the same as a narrow posting key. A narrow posting key discards instrument identity *after* capturing it. The instrument identity gap means the identity was never captured — the information was lost at the source, not at the posting step.
+
+An implementation must:
+- distinguish rows with real instrument identities from rows with placeholder or zero identities;
+- route placeholder rows to an explicit audit record rather than posting them under a catch-all instrument;
+- treat the aggregate activity under a placeholder as an **unattributed** category in reporting, not as a single counterparty; and
+- measure the volume of placeholder activity separately from attributed activity, since the two have different information floors.
+
+Where instrument identity can be inferred or regenerated from other attributes (e.g., employer tax ID from payroll records), a controlled replacement process may assign stable generated identities. Any such replacement must carry a full audit trail: the original source row, the replacement rule, and the generated identity — so that the original control totals remain reproducible without the replacement.
 
 ## Proposed first conformance example
 

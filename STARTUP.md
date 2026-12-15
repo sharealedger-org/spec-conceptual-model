@@ -26,6 +26,7 @@ Read this at the start of every working session before doing anything else.
 | Shared Storage | [`projects/shared-storage/README.md`](projects/shared-storage/README.md) | [`todo.md`](projects/shared-storage/todo.md) | [`log.md`](projects/shared-storage/log.md) |
 | Ledger Lab | [`projects/ledger-lab/README.md`](projects/ledger-lab/README.md) | [`todo.md`](projects/ledger-lab/todo.md) | [`log.md`](projects/ledger-lab/log.md) |
 | Small Venture Sample | [`projects/small-venture/README.md`](projects/small-venture/README.md) | [`todo.md`](projects/small-venture/todo.md) | [`log.md`](projects/small-venture/log.md) |
+| FPEM Open Source | [`projects/fpem/README.md`](projects/fpem/README.md) | [`todo.md`](projects/fpem/todo.md) | [`log.md`](projects/fpem/log.md) |
 
 ---
 
@@ -40,6 +41,7 @@ conceptual-model/
 ├── framework/          ← generalized principles for shared ledgers
 │   ├── open-accounting-framework.md
 │   ├── open-accounting-model-brief.md
+│   ├── event-ledger-and-posting-architecture.md  ← WHY the instrument ledger; posting trade-offs
 │   ├── practical-implementation-roadmap.md
 │   ├── perspective-derivation-and-persistence.md
 │   └── ledger-types-and-fund-dimensions.md
@@ -48,7 +50,8 @@ conceptual-model/
 │   ├── hospiceapp/     ← hospice caregiver shared ledger
 │   ├── shared-storage/ ← provider-independent storage contract
 │   ├── small-venture/    ← small-scale shared ledger sample (Python, synthetic fixture)
-│   └── ledger-lab/     ← reference implementation spec
+│   ├── ledger-lab/     ← reference implementation spec
+│   └── fpem/           ← open-source FPEM platform (Svayam Infoware / Sharealedger)
 │
 └── sources/            ← contributed materials (copyright retained by contributors)
     ├── theoretical-foundation.md
@@ -56,6 +59,12 @@ conceptual-model/
     ├── GenevaERS/
     └── presentations/
 ```
+
+---
+
+## Companion repository
+
+**Ledger Lab** (`ledger-lab/`) is the executable measurement counterpart to this conceptual model. It runs cost-curve experiments on a Virginia state procurement corpus (~133M transactions) to test core architectural claims: that an instrument-keyed CKB posting architecture costs less to operate than a GL-keyed architecture, and that the event-native substrate preserves information the posted substrate permanently discards. The framework documents here — especially `event-ledger-and-posting-architecture.md` — record the conceptual claims that Ledger Lab is testing. The repo lives separately at `ledger-lab/` and is not imported here; this workspace has a `projects/ledger-lab/` folder that holds the spec and coordination files.
 
 ---
 

@@ -7,6 +7,112 @@ cross-cutting concerns.
 
 ---
 
+## Session: 2026-12-15 (follow-on) — Pull and reevaluation after milm-reporting-views update
+
+### Work completed this session
+
+Pulled ledger-lab `milm-reporting-views` branch (`f2dd606` → `740afd7`), resolved one merge conflict
+in `tracks/D-experiment/aim/STATUS.md` (upstream governance notice + stashed local session note),
+then reevaluated the conceptual model against the new material.
+
+Key new material in the pull:
+- AIM1–5 formally closed by owner decision (2026-12-10); MILM now the primary AI focus
+- MILM Insight Score / Insight Seeding design — a per-cell, question-free distortion measure
+- Encoder/JPEG analogy fully articulated in MILM_STRUCTURAL_LOSS_DESIGN.md
+- Phase 2 Research Question document — four-claim AI contribution hierarchy
+- Enriched Virginia corpus plan — no-party rows replaced by generated rows with stable IDs
+- Virginia full-corpus run completed 2026-12-15 (`va_rc=0`, build `9fc1386`)
+- CCP and AIM formally separated as distinct programmes with separate runs
+- View E (vendor-year events summary) and event-record output from posting CKB pass
+
+Additional changes made to the conceptual model based on the reevaluation:
+
+- **`framework/event-ledger-and-posting-architecture.md`** — added:
+  - The encoder/JPEG analogy section with the posting key as quantization table, three nested
+    resolution levels, and the two independent claims (structural = architectural, empirical = measured)
+  - The Insight Score concept (Event Insight + Pivot Insight; cold-start pointer, not diagnosis)
+  - The Yahoo vs. Google framing section
+  - One new open question (Insight Score grain and sharing in inter-enterprise context)
+
+- **`SHAREALEDGER-VISION.md`** — added the four-claim AI contribution hierarchy (information
+  survives → method uses it → helps on a task → improves a decision) with the note that each
+  level requires distinct evidence and level 4 may not be presented as level 1 evidence.
+
+- **`framework/open-accounting-model-brief.md`** — same four-claim hierarchy added to Branch 8.
+
+- **`framework/open-accounting-framework.md`** — added the **Instrument Identity Gap** as a named
+  implementation pitfall under the physical systems section: placeholder IDs, unattributed category,
+  distinction from narrow posting keys, and the controlled-replacement audit trail requirement.
+
+### Open items added from this session
+
+- [ ] The two-mode AIM Blindness Rule (AGENTS.md, `milm-reporting-views`) creates a distinction
+  between mode-1 (build) and mode-2 (AI analysis) sessions. Consider whether this distinction
+  deserves a paragraph in the conceptual model's AI section — it's a governance pattern for
+  keeping training data untainted by its own evaluator.
+- [ ] Views F and G (reduced views from the posting pass) and the event-record output are new
+  output types worth reviewing once their specs are finalized. They may motivate a revision to
+  the canonical vs. analytical persistence table.
+
+---
+
+## Session: 2026-12-15 — Ledger Lab review; new posting architecture framework document
+
+### Work completed this session
+
+- Surveyed ledger-lab repository for conceptual content not yet captured in the conceptual model.
+  Identified ten concepts present in Ledger Lab docs but absent or underdeveloped here (posting as
+  lossy compression, TDS/IL design axis, posting-key trade-off, CAR decoupling, single-pass
+  universality, Net Income as posting-layer fact, multi-process topology, canonical vs. analytical
+  persistence, the three-model experiment framework, and the structural vs. empirical AI claim
+  distinction).
+
+- Created **`framework/event-ledger-and-posting-architecture.md`** — new framework document
+  explaining the information-theoretic motivation for the event-native architecture:
+  - Posting as lossy compression (structural information destruction, not a system defect)
+  - The TDS vs. Instrument Ledger design axis (what each keeps and processes)
+  - The posting-key trade-off: narrow-key fallback cost vs. wide-key combinatorial explosion
+  - The interior minimum and why it exists
+  - The Contract Attributes Record (CAR) and the decoupling principle (completeness without key widening)
+  - Single-pass universality as a testable architectural claim
+  - The canonical vs. analytical persistence decision rule (table of record types)
+  - Multi-business-process CKB topology
+  - The relationship between information destruction and the AI substrate quality claim
+
+- Refreshed **`SHAREALEDGER-VISION.md`** — The Problem section now leads with the posting
+  transformation as the structural cause, not just symptoms. AI and machine use section now
+  distinguishes structural claims (logical, follow from posting definition) from performance
+  claims (empirical, require measured experiments). Adds Net Income example and the three-substrate
+  test framework.
+
+- Refreshed **`framework/open-accounting-model-brief.md`** — Branch 8 (AI and machine use)
+  expanded with the structural/empirical distinction and the three-substrate test framework.
+
+- Updated **`framework/open-accounting-framework.md`** — Relationship to physical systems section
+  now has a "Posting-key trade-off" subsection explaining why the Instrument Ledger exists, the
+  CAR principle, and linking to the new document.
+
+- Updated **`README.md`** — new document registered in framework listing and directory tree;
+  Ledger Lab entry in Context/Related Work now describes what it actually measures and links to
+  the new framework document.
+
+- Updated **`STARTUP.md`** — new document registered in framework tree; added Companion Repository
+  section explaining the relationship between this repo and the Ledger Lab measurement programme.
+
+### Open items from this session
+
+- [ ] Review new `event-ledger-and-posting-architecture.md` for community readiness — the doc
+  draws on Ledger Lab private research; confirm all language is appropriately hedged for a public
+  conceptual model.
+- [ ] Consider whether the multi-process topology section (vendor/employee/revenue CKB flows)
+  should be elaborated as a separate framework document once Phase 2 synthetic data work matures.
+- [ ] The Yahoo/Google analogy from RESEARCH_ORIENTATION.md was identified as a strong explanatory
+  frame for public audiences but not added here (it's in Ledger Lab unpublished context). Flag for
+  future adoption if/when that content is released.
+
+---
+
+
 ## Session: 2026-11-01 — Independent close periods; counterparty acknowledgment incentive
 
 ### Work completed this session

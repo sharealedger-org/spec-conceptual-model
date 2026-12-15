@@ -79,7 +79,22 @@ Define what counterparties may share as a common fact while retaining private ma
 
 Define machine-readable access to events, instruments, reference data, rules, evidence, and derived positions. AI may retrieve, plan, explain, and propose; deterministic ledger services should calculate and verify financial results.
 
-**Question:** Which claims about event-native data and AI should be treated as hypotheses until measured by public experiments?
+Distinguish two categories of claim:
+
+- **Structural claims** (logical, not empirical): The posting transformation permanently discards information not encoded in the posting key. A model cannot recover that signal regardless of its capability or training volume. Some questions — such as the Net Income of an entity under a specific chart of accounts — are not answerable from events alone, because the answer depends on how posting rules classify events, not on the events themselves. These claims do not require measurement to establish; they follow from the definition of posting.
+
+- **Performance claims** (empirical): Whether event-native training data improves model accuracy, recall, generalization, or task performance on specific downstream tasks is an empirical question that must be tested with declared baselines, protocols, and acceptance criteria before being stated as a finding. A useful test framework compares the same evaluation task against three training substrates: posted data only, an instrument-ledger substrate, and a structured model built from event-native data without a pretrained language prior. The gap between substrates isolates the data effect from the model architecture effect.
+
+When evaluating an AI system's contribution, four levels of claim require different evidence and must not be conflated:
+
+1. **Information survives:** Two event histories can produce identical inputs at the posted level and different inputs at the event level. A counterexample establishes a specific information gap; it implies no predictive gain by itself.
+2. **The method uses it:** The system actually distinguished the cases or found the relationship under matched conditions. A distinction a human sees after inspecting the records cannot be attributed to the AI.
+3. **It helps on a defined task:** Measured performance gain on a specified population against a declared baseline, with uncertainty reported. Includes small, negative, and inconclusive effects.
+4. **It improves a decision:** The evidence changes a responsible person's assessment or outcome. This requires decision context and expertise beyond task performance alone.
+
+Each level is a stronger claim than the previous one. Work at level 4 must not be presented as evidence at level 1.
+
+**Question:** Which claims about event-native data and AI should be treated as hypotheses until measured by public experiments, and which follow directly from the structure of the posting transformation?
 
 ### 9. Implementation and adoption
 

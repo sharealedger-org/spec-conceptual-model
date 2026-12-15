@@ -41,6 +41,7 @@ conceptual-model/
 ├── framework/                         ← generalized principles for shared ledgers
 │   ├── open-accounting-framework.md   ← working vocabulary, invariants, perspectives
 │   ├── open-accounting-model-brief.md ← branches of work, first conformance target
+│   ├── event-ledger-and-posting-architecture.md   ← WHY the instrument ledger; posting trade-offs; single-pass universality
 │   ├── practical-implementation-roadmap.md
 │   ├── perspective-derivation-and-persistence.md  ← generate vs. store rule
 │   └── ledger-types-and-fund-dimensions.md        ← commitment ledgers, funds, pledges
@@ -61,8 +62,12 @@ conceptual-model/
 │   │   ├── spec.md                    ← scenario, events, boundaries, acceptance
 │   │   ├── todo.md
 │   │   └── log.md
-│   └── ledger-lab/                    ← reference implementation spec
-│       ├── README.md
+│   ├── ledger-lab/                    ← reference implementation spec
+│   │   ├── README.md
+│   │   ├── todo.md
+│   │   └── log.md
+│   └── fpem/                          ← open-source FPEM platform (Svayam Infoware / Sharealedger)
+│       ├── README.md                  ← scope, background, architecture alignment
 │       ├── todo.md
 │       └── log.md
 │
@@ -105,6 +110,9 @@ GenevaERS materials, and presentations live here.
   conformance fixture, using the shared-storage contract.
 - **[Ledger Lab](projects/ledger-lab/README.md)** — reference implementation of
   the open accounting framework; spec lives here, code in the `ledger-lab` repo.
+- **[FPEM Open Source](projects/fpem/README.md)** — open-source version of the Financial Period End
+  Management platform (originated by Svayam Infoware / Rakesh Kant), to be hosted by Sharealedger
+  as the first user-facing ERP platform implementation of the conceptual model.
 
 ---
 
@@ -114,6 +122,11 @@ GenevaERS materials, and presentations live here.
   vocabulary, invariants, perspectives, and logical questions.
 - [Open Accounting Model Brief](framework/open-accounting-model-brief.md) — branches
   of work, first conformance target, and development sequence.
+- [Event Ledger and Posting Architecture](framework/event-ledger-and-posting-architecture.md) —
+  why the instrument ledger architecture exists: posting as lossy compression, the
+  TDS vs. Instrument Ledger design axis, the posting-key trade-off and interior minimum,
+  the Contract Attributes Record decoupling principle, single-pass universality as a
+  testable claim, and the canonical vs. analytical persistence rule.
 - [Practical Implementation Roadmap](framework/practical-implementation-roadmap.md) —
   the path from concepts to schemas, data, code, and tests.
 - [Perspective Derivation and Persistence](framework/perspective-derivation-and-persistence.md) —
@@ -173,8 +186,13 @@ ontology.
 - [Sharealedger community repository](https://github.com/sharealedger-org/community)
   — community governance, discussion starters, and meeting records.
 - [Ledger Lab](https://github.com/sharealedger-org/ledger-lab) — executable
-  prototypes and measured evidence. A passing prototype does not by itself ratify
-  this conceptual model.
+  cost-curve experiments and measured evidence. Runs the instrument-keyed CKB
+  architecture against a Virginia state procurement corpus (~133M transactions)
+  to test whether event-native posting costs less and preserves more information
+  than a GL-keyed architecture. The framework documents here — especially
+  [`event-ledger-and-posting-architecture.md`](framework/event-ledger-and-posting-architecture.md) —
+  record the conceptual claims Ledger Lab is testing. A passing prototype does not
+  by itself ratify this conceptual model; measured results are published separately.
 
 ---
 
