@@ -5,6 +5,17 @@ when the log grows long. Each entry closes with a **State** line.
 
 ---
 
+### Session: 2026-12-26 — Personal journal portability
+
+- Added [personal journal portability](personal-journal-portability.md) as a proposed owner-private use case. It distinguishes original capture, human-approved narrative, AI draft, enrichment proposal and annual certification.
+- Defined a narrower revision-controlled document storage port and optional AI draft port, rather than claiming full shared-event conformance. Existing repository structure and private data/code separation are retained.
+- A separately staged, synthetic reference extraction passed 22 Node tests, including configurable author/year, in-memory conditional storage, backup, source markers and injected draft engine. It has no production authentication, durable independent storage or remote deployment. The live private application is unchanged.
+- Next: durable local adapter, remote adapter with renewable authorization, independent host binding, then decide executable repository placement. No new repository created.
+
+**State:** Proposal on review branch; reference code not yet published, no standard ratified.
+
+---
+
 ### Session: 2026-10-20 - Farm commerce pilot, Git storage, and relationship partitions
 
 Discussion with Kip; recorded by Codex. This entry records design direction and proposals,
