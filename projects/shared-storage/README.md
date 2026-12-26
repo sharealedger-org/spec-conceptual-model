@@ -108,3 +108,5 @@ constraints.
   and open questions
 - [`todo.md`](todo.md) — active task list
 - [`log.md`](log.md) — session log
+
+- [`personal-journal-portability.md`](personal-journal-portability.md) — proposed owner-private document storage and AI-independent journaling use case; not full conformance to the shared-event contract.
