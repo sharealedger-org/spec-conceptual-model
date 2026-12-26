@@ -5,6 +5,16 @@ when the log grows long. Each entry closes with a **State** line.
 
 ---
 
+### Session: 2026-12-26 — Implementation repository established
+
+- Owner agreed to one new tools repository with specifications retained here. [tool-personal-management](https://github.com/sharealedger-org/tool-personal-management) was registered in community before creation, then initialized publicly under Apache 2.0 with Journal Studio's synthetic portable reference code and agent/session instructions.
+- Verified the published source files against the tested extraction (22 tests). Private data and deployment are untouched.
+- Updated the portability proposal to link the implementation home. The specification remains a draft proposal for review; the reference app is not deployed from the new repository.
+
+**State:** Implementation home established. Durable storage, remote authorization and independent hosting remain next steps.
+
+---
+
 ### Session: 2026-12-26 — Personal journal portability
 
 - Added [personal journal portability](personal-journal-portability.md) as a proposed owner-private use case. It distinguishes original capture, human-approved narrative, AI draft, enrichment proposal and annual certification.
