@@ -6,7 +6,7 @@
 
 A personal journal is an owner-private narrative record of observations and interpretations, with separately identifiable evidence. It is not a double-entry financial journal and need not balance. It is an application of the same principles of portable records, independent storage, data/code separation, and provenance.
 
-Use this existing project to specify the owner-private storage subset and test portability. Application-specific journal workflow is a reference application, not a new normative ledger model. No new repository is required for this specification. Keep the reference implementation staged separately until its deployment and maintenance boundary is agreed; do not put general application code in the conceptual-model repo or broaden the financial accounting engine without a deliberate decision. If several such tools emerge, consider one general tools monorepo rather than one repository per application, following community registration policy.
+Use this existing project to specify the owner-private storage subset and test portability. Application-specific journal workflow is a reference application, not a new normative ledger model. No new repository is required for this specification. The implementation home is [tool-personal-management](https://github.com/sharealedger-org/tool-personal-management), one public Apache-2.0 tools repository registered in community before creation. Journal Studio is its first application. Related personal management tools may share this repository rather than proliferating repositories. General application code does not belong in the conceptual-model repo or the financial accounting engine.
 
 ## Logical records and boundaries
 
@@ -44,7 +44,6 @@ The narrow annual-document port is a physical binding, not a claim of conformanc
 
 ## Open decisions
 
-- Where executable implementations should live after the reference implementation is sufficiently portable: broaden an existing tool repository only if coherent; otherwise register one shared tools repository when justified.
 - Identity and credential storage for independent hosts; secure local capture transport and optional attachment support.
 - Use of stable event IDs and reconciliation with existing human-authored annual Markdown.
 - Privacy-preserving evidence sharing and independent participant perspectives; certification and audit semantics.
